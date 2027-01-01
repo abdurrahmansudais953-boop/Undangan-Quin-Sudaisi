@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Undangan Sudaisi & Quin</title>
+<meta name="claude:search" content="Undangan pernikahan online Sudaisi dan Quin. Tamu membuka sampul kelopak teratai, melihat pendopo Jawa bergaya ukiran kuno dengan gerak kamera, membaca tanggal dan tempat akad, lalu mengisi konfirmasi kehadiran dan ucapan. Wedding invitation website, undangan digital, RSVP.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Undangan akad nikah Abdurrohman Sudaisi dan Quin Inayah. Rabu, 5 Mei 2027, Hotel Horison Serang.">
+<meta name="theme-color" content="#43121f">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Rosarivo:ital@0;1&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="terkunci">
+
+<div id="sampul" role="dialog" aria-label="Sampul undangan">
+  <div class="teratai"></div>
+  <div class="isi">
+    <small>Undangan pernikahan</small>
+    <p class="skrip nama">Sudaisi &amp; Quin</p>
+    <small>Kepada Yth.</small>
+    <p class="tamu" id="tamu">Bapak/Ibu/Saudara/i</p>
+    <button class="tombol" id="buka">Buka undangan</button>
+  </div>
+</div>
+
+<button id="suara" aria-label="Musik latar" aria-pressed="true" hidden>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="bunyi" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/><path class="diam" d="M17 9.500l5 5m0-5l-5 5"/></svg>
+</button>
+
+<main id="isi" inert>
+  <div id="jalan">
+    <div id="panggung">
+      <div id="adegan" aria-hidden="true"></div>
+      <canvas id="jatuh" aria-hidden="true"></canvas>
+      <div id="judul">
+        <p data-huruf>Undangan pernikahan</p>
+        <h1 class="skrip" aria-label="Sudaisi dan Quin"><b data-huruf>Sudaisi</b><i data-huruf>&amp;</i><b data-huruf>Quin</b></h1>
+        <p data-huruf>Rabu, 5 Mei 2027</p>
+      </div>
+      <div id="selubung"></div>
+    </div>
+  </div>
+
+  <section id="salam">
+    <div class="muat">
+      <h2>Assalamu’alaikum warahmatullahi wabarakatuh</h2>
+      <p>Dengan memohon rahmat dan rida Allah Subhanahu wa Ta’ala, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada akad nikah kami.</p>
+      <blockquote>“Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih sayang.”<cite>QS. Ar-Rum: 21</cite></blockquote>
+    </div>
+  </section>
+
+  <section id="mempelai" aria-label="Kedua mempelai">
+    <div class="muat">
+      <div><h3 class="skrip">Abdurrohman Sudaisi</h3><p>Putra ketiga dari<br>Bapak H. Suudi, S.H.</p></div>
+      <img src="img/teratai.webp" alt="" loading="lazy">
+      <div><h3 class="skrip">Quin Inayah</h3><p>Putri dari<br>Ibu Inayah</p></div>
+    </div>
+  </section>
+
+  <section id="acara">
+    <img class="pohon" src="img/kamboja.webp" alt="" loading="lazy">
+    <div class="muat">
+      <div>
+        <h2>Akad nikah</h2>
+        <p class="hari">Rabu, 5 Mei 2027</p>
+        <p class="tempat">Hotel Horison Serang</p>
+        <p class="catat">Jam akad akan kami kabarkan menyusul.</p>
+        <div class="aksi">
+          <a class="tombol" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Horison+Ultima+Ratu+Serang">Buka peta</a>
+          <a class="tombol garis" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Akad+nikah+Sudaisi+%26+Quin&dates=20270505/20270506&location=Hotel+Horison+Serang">Simpan ke kalender</a>
+        </div>
+      </div>
+      <div id="kalender"><table><caption>Mei 2027</caption><thead><tr></tr></thead><tbody></tbody></table><p id="mundur"></p></div>
+    </div>
+  </section>
+
+  <section id="hadir">
+    <img class="sudut" src="img/bunga.webp" alt="" loading="lazy"><img class="sudut kanan" src="img/bunga.webp" alt="" loading="lazy">
+    <div class="kartu">
+      <div class="roncean" aria-hidden="true"></div>
+      <h2 class="skrip">Konfirmasi kehadiran</h2>
+      <p class="pengantar">Kabari kami agar tempat Anda dapat kami siapkan.</p>
+      <form id="rsvp" novalidate>
+        <div><label for="nama">Nama</label><input type="text" id="nama" name="nama" maxlength="80" autocomplete="name" required></div>
+        <fieldset><legend>Apakah Anda akan hadir?</legend>
+          <div class="pilih">
+            <label><input type="radio" name="hadir" id="hadir-ya" value="ya" checked><span><img src="img/mekar.webp" alt="">Hadir</span></label>
+            <label><input type="radio" name="hadir" id="hadir-tidak" value="tidak"><span><img src="img/kuncup.webp" alt="">Tidak bisa hadir</span></label>
+          </div></fieldset>
+        <fieldset id="blok-jumlah"><legend>Datang berapa orang?</legend>
+          <div class="jumlah"><label><input type="radio" name="jumlah" id="jumlah-1" value="1" checked><span>1</span></label><label><input type="radio" name="jumlah" id="jumlah-2" value="2"><span>2</span></label><label><input type="radio" name="jumlah" id="jumlah-3" value="3"><span>3</span></label><label><input type="radio" name="jumlah" id="jumlah-4" value="4"><span>4</span></label><label><input type="radio" name="jumlah" id="jumlah-5" value="5"><span>5</span></label></div></fieldset>
+        <div><label for="pesan">Ucapan dan doa (opsional)</label><textarea id="pesan" name="pesan" maxlength="500" rows="4"></textarea></div>
+        <input class="jebak" type="text" name="situs" id="situs" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="tombol">Kirim konfirmasi</button>
+        <p id="status" role="status"></p>
+      </form>
+      <div class="doa"><h3 class="skrip">Ucapan dan doa</h3><p id="kosong">Belum ada ucapan. Jadilah yang pertama mendoakan kami.</p><ul id="ucapan"></ul></div>
+    </div>
+  </section>
+
+  <section id="tutup">
+    <div class="teratai"></div>
+    <div class="isi">
+      <p>Kehadiran dan doa restu Anda adalah kebahagiaan bagi kami.</p>
+      <p class="skrip nama">Sudaisi &amp; Quin</p>
+      <p>Wassalamu’alaikum warahmatullahi wabarakatuh</p>
+    </div>
+  </section>
+</main>
+<script src="undangan.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
