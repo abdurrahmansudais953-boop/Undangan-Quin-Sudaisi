@@ -1,6 +1,6 @@
 {
 // Alamat API konfirmasi. Selama kosong, formulir memberi tahu bahwa konfirmasi belum dibuka.
-const API = '';
+const API = 'https://undangan-quin-sudaisi.abdurrahmansudais953.workers.dev';
 const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
 const tenang = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const jepit = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
