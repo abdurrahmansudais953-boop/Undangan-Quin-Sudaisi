@@ -23,7 +23,7 @@ Buka `http://localhost:8123/?to=Nama+Tamu`. Nama setelah `?to=` tampil di sampul
 
 - Nama, tanggal, tempat, dan teks: `site/index.html`
 - Tanggal di kalender dan hitung mundur: `HARI` di `site/undangan.js` (bulan dihitung dari 0, jadi Mei = 4)
-- Musik: `site/musik/lagu.mp3`. File ini sengaja tidak ikut di repo karena berhak cipta; salin sendiri sebelum menerbitkan. Tanpa file itu, gamelan bawaan yang berbunyi
+- Musik: ganti `site/musik/lagu.mp3`. Lagu dipakai dengan izin lisan pembuatnya. Jika file tidak ada, gamelan bawaan yang berbunyi
 - Gambar: ganti file di `raw/`, lalu jalankan `python3 tools/assets.py` (butuh Pillow)
 
 ## Mengaktifkan konfirmasi tamu
