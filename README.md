@@ -1,6 +1,6 @@
 # Undangan-Quin-Sudaisi
 
-Website undangan akad nikah Sudaisi & Quin. Rabu, 5 Mei 2027, Hotel Horison Serang.
+Website undangan akad nikah Sudaisi & Quin. Rabu, 5 Mei 2027, Villa Joglo Ageng Guci.
 
 ## Isi folder
 

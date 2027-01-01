@@ -23,7 +23,17 @@ def save(im,n,mx,q=84):
     if max(im.size)>mx: im.thumbnail((mx,mx),Image.LANCZOS)
     im.save(f'{R}/site/img/{n}.webp',quality=q,method=6); print(n,im.size,round(im.height/im.width,4),os.path.getsize(f'{R}/site/img/{n}.webp')//1024,'KB')
 save(load('bg').convert('RGB'),'latar',1536,82); save(load('lebar').convert('RGB'),'latar-lebar',1920,82)
-save(trim(cut(load('pendopo'))),'pendopo',1024); save(trim(cut(load('bunga'))),'bunga',900)
+# pintu: satu gebyok besar; lubang pintu dan dua daun dipisah agar bisa dibuka
+g=load('gebyok').convert('RGB'); KI,TE,KA,AT=268,512,758,294
+save(g.crop((KI,AT,TE,1280)),'daun-kiri',1100); save(g.crop((TE,AT,KA,1280)),'daun-kanan',1100)
+k=g.convert('RGBA'); k.paste((0,0,0,0),(KI,AT,KA,1280)); save(k,'gebyok',1280)
+pd=cut(load('pendopo')); kotak=(384,467,640,787); pd.paste(g.resize((256,320),Image.LANCZOS),kotak[:2])
+bx=pd.getchannel('A').point(lambda v:255 if v>24 else 0).getbbox(); pw=bx[2]-bx[0]; ph=bx[3]-bx[1]
+print('GEBYOK x,y,w (pecahan pendopo):',round((kotak[0]-bx[0])/pw,4),round((kotak[1]-bx[1])/ph,4),round(256/pw,4))
+save(pd.crop(bx),'pendopo',1024)
+save(load('dalam').convert('RGB'),'dalam',1536,80); save(load('dalam-lebar').convert('RGB'),'dalam-lebar',1536,80)
+for n in (1,2): save(Image.open(f'{R}/raw/foto{n}.jpg'),f'foto{n}',1152,86)
+save(trim(cut(load('bunga'))),'bunga',900)
 save(trim(cut(load('melati'))),'melati',1200); save(trim(cut(load('kamboja'))),'kamboja',900)
 s=cut(load('sprite')); w,h=s.size; x=int(w*.616); y=int(h*.49)
 for n,b in dict(perahu=(0,0,x,y),bangau=(x,0,w,y),teratai=(0,y,int(w*.58),h)).items(): save(trim(s.crop(b)),n,640)
@@ -40,3 +50,9 @@ potong((140,500,440,710),[(x/3,y/3) for x,y in [(36,355),(95,200),(180,90),(350,
 potong((80,510,180,640),[(0,0),(82,0),(82,92),(64,107),(30,107),(0,92)],'kuncup')
 i=load('lebar').convert('RGB'); w,h=i.size; a=i.crop((0,int(h*.6),w,h)) # dicerminkan agar bisa diulang ke bawah tanpa sambungan
 t=Image.new('RGB',(w,a.height*2)); t.paste(a,(0,0)); t.paste(a.transpose(Image.FLIP_TOP_BOTTOM),(0,a.height)); save(t,'air',1536,72)
+# roncean: bunga (diam) dan empat untai (bergoyang), diambil dari sisi kiri lalu dicerminkan
+m=load('melati').convert('RGBA').crop((0,0,764,1024)); UNTAI=[(76,350,162,990),(162,380,224,780),(220,342,277,650),(276,358,328,550)]
+for n,(x0,y0,x1,y1) in enumerate(UNTAI,1):
+    u=m.crop((x0,y0,x1,y1)); atas=u.crop((0,0,x1-x0,64)); c=Image.new('RGBA',(x1-x0,y1-y0+64)); c.paste(atas,(0,0)); c.paste(u,(0,64)); save(c,f'untai{n}',704)
+    m.paste((0,0,0,0),(x0,y0,x1,y1))
+b=Image.new('RGBA',(1528,400)); b.paste(m.crop((0,0,764,400)),(0,0)); b.paste(m.crop((0,0,764,400)).transpose(Image.FLIP_LEFT_RIGHT),(764,0)); save(b,'bunga-atas',1528)

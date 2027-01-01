@@ -54,6 +54,8 @@ const LAPIS = [
   { n: 'kamboja', d: 9, w: .8, x: -.56, y: .715, L: { x: -.84, w: .92 } },
   { n: 'kamboja', d: 9, w: .8, x: .56, y: .715, balik: 1, L: { x: .84, w: .92 } },
   { n: 'pendopo', d: 10, x: 0, utama: 1 },
+  { n: 'dalam', d: 10 },
+  { n: 'pintu', d: 10 },
   { n: 'bangau', d: 14, w: .16, x: 0, y: .53, terbang: 1, balik: 1 },
   { n: 'perahu', d: 6.6, w: .46, x: .1, y: .815, apung: 1 },
   { n: 'teratai', d: 5.4, w: .3, x: -.33, y: .88, L: { x: -.6, w: .4 } },
@@ -62,27 +64,47 @@ const LAPIS = [
   { n: 'bunga', d: 3.2, w: .66, x: 'R', y: 1.012, balik: 1, L: { w: .95 } },
   { n: 'melati', d: 3, atas: 1 },
 ];
-let W, H, s, lebar, pusatY;
+// letak gebyok di dalam gambar pendopo, dan lubang pintu di dalam gebyok (pecahan lebar/tinggi)
+const GEBYOK = { x: .3692, y: .4501, w: .2626 }, LUBANG = { x: 268 / 1024, y: 294 / 1280, w: 490 / 1024, h: 986 / 1280 };
+// untai melati: [tengah x, atas y] pada gambar selebar 1528
+const UNTAI = [[119, 286], [193, 316], [248.5, 278], [302, 294]].map(([x, y], i) => { const g = new Image(); g.src = `img/untai${i + 1}.webp`; return { x, y, g }; });
+// panjang gulir (x tinggi layar) dari judul sampai berada di dalam, lalu jeda menikmati ruangan
+const MASUK = 2.3, JEDA = .35;
+let W, H, s, lebar, pusatY, lubang, kAkhir, roncean;
 function bangun() {
   W = panggung.clientWidth; H = panggung.clientHeight; s = Math.min(W, H * .56); lebar = W > H;
   adegan.textContent = '';
   const pantai = H * .62, lp = Math.min(s * .78, H * .295 / RASIO.pendopo), bp = H * (lebar ? .71 : .685);
-  pusatY = bp - lp * RASIO.pendopo * .36;
+  const pt = bp - lp * RASIO.pendopo, gw = lp * GEBYOK.w, gx = W / 2 - lp / 2 + lp * GEBYOK.x, gy = pt + lp * RASIO.pendopo * GEBYOK.y;
+  lubang = { w: gw * LUBANG.w, h: gw * 1.25 * LUBANG.h, x: gx + gw * (LUBANG.x + LUBANG.w / 2), y: gy + gw * 1.25 * (LUBANG.y + LUBANG.h / 2) };
+  pusatY = lubang.y;
+  kAkhir = 1.08 * Math.max(W / lubang.w, 2 * Math.max(pusatY, H - pusatY) / lubang.h);
+  $('#lorong').style.height = tenang ? '60svh' : (MASUK + JEDA) * H + 'px';
   for (const a of LAPIS) {
     const o = { ...a, ...(lebar ? a.L : 0) };
     const img = new Image(); img.alt = '';
     let w, h, l, t, el = img;
-    if (o.n === 'latar') {
+    if (o.n === 'dalam') { // ruang dalam, terlihat lewat lubang pintu
+      const n = lebar ? 'dalam-lebar' : 'dalam', r = lebar ? .6667 : 1.7778; w = Math.max(W, H / r); h = w * r; l = (W - w) / 2; t = 0;
+      el = document.createElement('div'); el.className = 'dalam';
+      el.innerHTML = `<div style="left:${l}px;width:${w}px;height:${h}px"><img class="nanti" src="img/${n}.webp" alt=""><span class="lentera" style="left:50%;top:${lebar ? 29 : 31}%;width:${lebar ? 42 : 90}%"></span></div><i></i>`;
+      w = W; h = H; l = 0;
+    } else if (o.n === 'pintu') { // gebyok resolusi besar, menggantikan pintu kecil saat kamera mendekat
+      w = Math.min(1024, Math.max(620, W)); h = w * 1.25; l = gx + gw / 2 - w / 2; t = gy + gw * .625 - h / 2; a.dasar = gw / w;
+      el = document.createElement('div'); el.className = 'pintu'; el.style.perspective = w * 1.5 + 'px';
+      el.innerHTML = '<div class="daun"></div><div class="daun kanan"></div><img class="nanti" src="img/gebyok.webp" alt="">';
+    } else if (o.n === 'latar') {
       const n = lebar ? 'latar-lebar' : 'latar', f = lebar ? .575 : .513;
       h = Math.max(pantai / f, (H - pantai) / (1 - f), W / (1 / RASIO[n])) * 1.05; w = h / RASIO[n]; h = w * RASIO[n];
       l = (W - w) / 2; t = pantai - h * f; img.src = `img/${n}.webp`;
     } else {
       img.src = `img/${o.n}.webp`;
       w = o.n === 'pendopo' ? lp : o.w * s; h = w * RASIO[o.n];
-      if (o.atas) { // roncean melati diulang penuh sepanjang lebar layar
-        const n = Math.max(1, Math.round(W / (s * 1.08))); w = W / n + 2; h = w * RASIO.melati; l = 0; t = -h * .02;
-        el = document.createElement('div'); w = W;
-        for (let i = 0; i < n; i++) { const c = img.cloneNode(); c.style.cssText = `position:absolute;left:${i * W / n - 1}px;top:0;width:${W / n + 2}px;height:auto`; el.append(c); }
+      if (o.atas) { // rangkaian bunga diulang sepanjang lebar layar; untai melatinya digambar di kanvas agar bisa berayun
+        const n = Math.max(1, Math.round(W / (s * 1.08))), u = W / n / 1528, dpr = Math.min(2, devicePixelRatio || 1), kv = document.createElement('canvas');
+        w = W; h = u * 1010; l = 0; t = -u * 12; kv.width = W * dpr; kv.height = h * dpr; kv.style.cssText = 'width:100%;height:100%'; img.src = 'img/bunga-atas.webp';
+        el = document.createElement('div'); el.append(kv); roncean = { pena: kv.getContext('2d'), n, u, dpr };
+        for (let i = 0; i < n; i++) { const c = img.cloneNode(); c.style.cssText = `position:absolute;left:${i * W / n - .5}px;top:0;width:${W / n + 1}px;height:auto`; el.append(c); }
       } else {
         const b = o.n === 'pendopo' ? bp : o.y * H;
         l = o.x === 'L' ? -s * .05 : o.x === 'R' ? W - w + s * .05 : W / 2 + o.x * s - w / 2; t = b - h;
@@ -95,24 +117,62 @@ function bangun() {
     Object.assign(a, { el, l, t, cx: l + w / 2 - W / 2, cy: t + h / 2 - pusatY, W: w, sx: o.balik ? -1 : 1, sy: o.pantul ? -1 : 1 });
   }
 }
+// Tiap untai berayun seperti rantai: makin ke bawah makin lebar dan sedikit tertinggal; untai panjang berayun lebih pelan.
+function ayun(T) {
+  const { pena: p, n, u, dpr } = roncean, RUAS = 14;
+  p.setTransform(1, 0, 0, 1, 0, 0); p.clearRect(0, 0, p.canvas.width, p.canvas.height);
+  for (let i = 0; i < n; i++) for (const sisi of [1, -1]) UNTAI.forEach(({ x, y, g }, j) => {
+    if (!g.naturalWidth) return;
+    const f = i * 1.7 + j * .55 + (sisi < 0 ? .9 : 0), pjg = g.naturalHeight, w = 2 * Math.PI / (2.1 + 1.9 * pjg / 704), angin = .17 * (.65 + .35 * Math.sin(T * .37 + i + sisi));
+    const r = pjg / RUAS, pusat = (i + .5) * 1528 - sisi * 764 + sisi * x; let px = pusat * u, py = y * u;
+    for (let k = 0; k < RUAS; k++) {
+      const v = k / RUAS, sdt = T ? angin * (.35 + .85 * v) * Math.sin(w * T + f - v * .8) + .018 * v * Math.sin(T * 2.3 + f * 2) : 0;
+      const c = Math.cos(sdt) * u * dpr, sn = Math.sin(sdt) * u * dpr;
+      p.setTransform(c, sn, -sn, c, px * dpr, py * dpr);
+      p.drawImage(g, 0, k * r, g.naturalWidth, Math.min(r + 1.5, pjg - k * r), -g.naturalWidth / 2, 0, g.naturalWidth, Math.min(r + 1.5, pjg - k * r));
+      px -= Math.sin(sdt) * r * u; py += Math.cos(sdt) * r * u;
+    }
+  });
+}
+let pintuBuka = 0, pintuLalu = 0;
 const kamera = { c: tenang ? 0 : 5.2, geser: tenang ? 0 : 1 };
 let arahX = 0, arahXh = 0;
 function gambar(ms) {
-  const q = tenang ? 0 : jepit(scrollY / (H * .9)), maju = kamera.c + 7.3 * q * q * (3 - 2 * q), T = tenang ? 0 : ms / 1000;
+  const q = tenang ? 0 : jepit(scrollY / (H * MASUK)), T = tenang ? 0 : ms / 1000;
+  // kamera maju sampai pintu memenuhi layar, melambat saat pintu membuka, lalu masuk
+  const kDekat = Math.min(kAkhir * .5, .74 * W / lubang.w, .8 * H / lubang.h), halus = v => v * v * (3 - 2 * v), ln = Math.log;
+  const kPintu = Math.exp(q < .62 ? ln(kDekat) * halus(jepit(q / .46)) + .12 * jepit((q - .3) / .32) : ln(kDekat) + .12 + (ln(kAkhir) - ln(kDekat) - .12) * halus((q - .62) / .38));
+  const maju = q > 0 ? Math.max(kamera.c, 10 * (1 - 1 / kPintu)) : kamera.c;
+  // pintu membuka sendiri begitu kamera sampai di depannya
+  const dt = Math.min(.05, (ms - pintuLalu) / 1000); pintuLalu = ms;
+  pintuBuka = jepit(pintuBuka + (q > .4 ? dt / 1.9 : -dt / 1.2));
+  const bukaan = tenang ? +(scrollY > H * .35) : Math.max(halus(pintuBuka), jepit((q - .5) / .14)), penuh = jepit((q - .97) / .03) === 1 || (tenang && bukaan === 1);
   arahXh += (arahX - arahXh) * .05;
   for (const a of LAPIS) {
     const j = a.d - maju, k = a.d / j;
-    if (j < .3 || k > 9) { a.el.style.visibility = 'hidden'; continue; }
+    if (a.n === 'dalam') {
+      a.el.style.visibility = bukaan > 0 ? 'visible' : 'hidden'; if (!bukaan) continue;
+      const lw = lubang.w * k / 2, lh = lubang.h * k / 2, f = Math.max(lw * 2 / W, lh * 2 / H), m = penuh ? 1 : Math.min(1, f) ** 2, z = penuh ? 1.05 : Math.max(1.05 * Math.min(1, f) ** .55, f < 1 ? f * 1.04 : 1.05);
+      const geser = -(kamera.geser * s * 2.6 + arahXh * s * .16) / j * (penuh ? 0 : 1), px = lubang.x + geser, py = lubang.y;
+      a.el.style.clipPath = penuh ? 'none' : `inset(${Math.max(0, py - lh)}px ${Math.max(0, W - px - lw)}px ${Math.max(0, H - py - lh)}px ${Math.max(0, px - lw)}px)`;
+      a.el.firstChild.style.transform = `translate(${(px - W / 2) * (1 - m)}px,${(py - H / 2) * (1 - m)}px) scale(${z})`;
+      a.el.lastChild.style.opacity = .6 * (1 - bukaan); continue;
+    }
+    if (penuh || (a.terbang && q > .16) || (a.n === 'pintu' && k < 1.4) || j < .2 || (k > 9 && !a.utama && a.n !== 'pintu')) { a.el.style.visibility = 'hidden'; continue; }
     let x = a.cx * k - a.cx - (kamera.geser * s * 2.6 + arahXh * s * .16) / j, y = a.cy * k - a.cy, r = 0, sx = a.sx, sy = a.sy;
     if (a.apung) { x += Math.sin(T * .22) * s * .03; y += Math.sin(T * 1.1) * 1.8 * k; r = Math.sin(T * .8) * .9; }
     if (a.terbang) { const f = (T * .045 + .15) % 1; x += (f - .5) * (W + s * .4); y += Math.sin(T * .9) * 7 - f * H * .03; sy = 1 + Math.sin(T * 4.5) * .1; }
-    if (a.atas) x += Math.sin(T * .5) * 1.5;
+    if (a.atas && !(tenang && roncean.sudah)) { ayun(T); roncean.sudah = UNTAI.every(u => u.g.naturalWidth); }
+    let b = 1;
+    if (a.n === 'pintu') { b = a.dasar; const [ki, ka] = a.el.children; ki.style.transform = `rotateY(${bukaan * 100}deg)`; ka.style.transform = `rotateY(${-bukaan * 100}deg)`; a.el.style.setProperty('--b', bukaan); }
     a.el.style.visibility = 'visible';
-    a.el.style.opacity = k > 5 ? (9 - k) / 4 : a.pantul ? .3 : 1;
-    a.el.style.transform = `translate3d(${a.l + x}px,${a.t + y}px,0) rotate(${r}deg) scale(${k * sx},${k * sy})`;
+    a.el.style.opacity = a.n === 'pintu' ? jepit((k - 1.4) / .8) : a.utama ? 1 : a.terbang ? 1 - q / .16 : k > 5 ? (9 - k) / 4 : a.pantul ? .3 : 1;
+    a.el.style.transform = `translate3d(${a.l + x}px,${a.t + y}px,0) rotate(${r}deg) scale(${k * sx * b},${k * sy * b})`;
   }
-  $('#judul').style.opacity = jepit(1 - q * 3.2);
-  $('#selubung').style.opacity = jepit((q - .55) / .4);
+  $('#judul').style.opacity = tenang ? 1 - bukaan : jepit(1 - q * 7);
+  $('#gulir').style.opacity = tenang ? 1 - bukaan : jepit(1 - q * 12);
+  $('#selubung').style.opacity = jepit((scrollY - $('#lorong').offsetHeight) / (H * .55));
+  return penuh;
 }
 
 /* ---------- Kelopak jatuh ---------- */
@@ -130,7 +190,12 @@ function hujan(ms) {
   }
 }
 let jalan = 0;
-function bingkai(ms) { jalan = 0; if (scrollY < H * 1.1 && !document.hidden) { gambar(ms); if (!tenang) { hujan(ms); minta(); } } }
+function bingkai(ms) {
+  jalan = 0; if (document.hidden || scrollY > $('#jalan').offsetHeight) return;
+  const penuh = gambar(ms); if (tenang) return;
+  kanvas.style.visibility = penuh ? 'hidden' : 'visible';
+  if (!penuh) { hujan(ms); minta(); } // di dalam ruangan tidak ada yang perlu digambar ulang sampai digulir lagi
+}
 function minta() { if (!jalan) jalan = requestAnimationFrame(bingkai); }
 addEventListener('scroll', minta, { passive: true });
 document.addEventListener('visibilitychange', minta);
@@ -181,12 +246,12 @@ async function buka() {
   mulaiMusik();
   // tunggu gambar pemandangan siap, paling lama 8 detik
   const jeda = setTimeout(() => { $('#buka').textContent = 'Menyiapkan…'; }, 150);
-  await Promise.race([Promise.all([...adegan.querySelectorAll('img')].map(g => g.decode().catch(() => {}))), new Promise(r => setTimeout(r, 8000))]);
+  await Promise.race([Promise.all([...adegan.querySelectorAll('img:not(.nanti)')].map(g => g.decode().catch(() => {}))), new Promise(r => setTimeout(r, 8000))]);
   clearTimeout(jeda);
   const sampul = $('#sampul'), pudar = { duration: 450, fill: 'forwards' };
   $('#isi').inert = false; sampul.style.pointerEvents = 'none';
   sampul.querySelector('.isi').animate({ opacity: [1, 0] }, pudar);
-  if (tenang) { sampul.remove(); $('#judul').classList.add('muncul'); document.body.classList.remove('terkunci'); return; }
+  if (tenang) { sampul.remove(); $('#judul').classList.add('muncul'); document.body.classList.remove('terkunci'); minta(); return; }
   sampul.querySelector('.alas').animate({ opacity: [1, 0] }, { duration: 700, delay: 500, fill: 'forwards' });
   gerakKelopak(kelSampul, W, H, true).then(() => sampul.remove());
   const t0 = performance.now() + 700, lama = 6000;
