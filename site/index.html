@@ -122,7 +122,7 @@
     <img class="sudut" src="img/bunga.webp" alt="" loading="lazy"><img class="sudut kanan" src="img/bunga.webp" alt="" loading="lazy">
     <div class="kartu">
       <div class="roncean" aria-hidden="true"></div>
-      <h2>Konfirmasi kehadiran</h2>
+      <h2 class="judul-form">Konfirmasi kehadiran</h2>
       <p class="pengantar">Kabari kami agar tempat Anda dapat kami siapkan.</p>
       <form id="rsvp" novalidate>
         <div><label for="nama">Nama</label><input type="text" id="nama" name="nama" maxlength="80" autocomplete="name" required></div>
@@ -135,9 +135,20 @@
           <div class="jumlah"><label><input type="radio" name="jumlah" id="jumlah-1" value="1" checked><span>1</span></label><label><input type="radio" name="jumlah" id="jumlah-2" value="2"><span>2</span></label><label><input type="radio" name="jumlah" id="jumlah-3" value="3"><span>3</span></label><label><input type="radio" name="jumlah" id="jumlah-4" value="4"><span>4</span></label><label><input type="radio" name="jumlah" id="jumlah-5" value="5"><span>5</span></label></div></fieldset>
         <div><label for="pesan">Ucapan dan doa (opsional)</label><textarea id="pesan" name="pesan" maxlength="500" rows="4"></textarea></div>
         <input class="jebak" type="text" name="situs" id="situs" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="tombol">Kirim konfirmasi</button>
         <p id="status" role="status"></p>
+        <button class="tombol">Kirim konfirmasi</button>
       </form>
+      <div id="terima" hidden>
+        <img src="img/mekar.webp" alt="">
+        <h2 tabindex="-1"></h2>
+        <p class="kabar"></p>
+        <p class="balasan"></p>
+        <div class="aksi">
+          <a class="tombol" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Sudaisi+%26+Quin&dates=20270505T010000Z/20270505T070000Z&details=Akad+nikah+pukul+08.00+WIB.+Resepsi+pukul+11.00-14.00+WIB.&location=Villa+Joglo+Ageng+Guci,+Kabupaten+Tegal">Simpan ke kalender</a>
+          <a class="tombol garis" target="_blank" rel="noopener" href="https://maps.app.goo.gl/rUsA8x3TmUVKP9TR6">Buka peta</a>
+        </div>
+        <button class="lagi" type="button">Isi untuk tamu lain</button>
+      </div>
       <div class="doa"><h3>Ucapan dan doa</h3><p id="kosong">Belum ada ucapan. Jadilah yang pertama mendoakan kami.</p><ul id="ucapan"></ul></div>
     </div>
   </section>

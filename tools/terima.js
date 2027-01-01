@@ -1,0 +1,8 @@
+// uji ucapan terima kasih dengan API tiruan: node tools/terima.js <keluaran>
+const {chromium}=require('playwright'),out=process.argv[2],A='https://api.uji';(async()=>{const b=await chromium.launch();
+await Promise.all([['ya','2','Semoga sakinah'],['tidak','1',''],['gagal','1','']].map(async([h,j,pesan])=>{const p=await b.newPage({viewport:{width:360,height:740}});p.setDefaultTimeout(6000);p.on('pageerror',e=>console.log('ERR',e.message));let kirim;
+await p.route('**/undangan.js',async r=>{const x=await r.fetch();r.fulfill({response:x,body:(await x.text()).replace(/const API = '[^']*'/,`const API = '${A}'`)})});
+await p.route(A+'/**',r=>{const q=r.request();if(q.method()=='POST')kirim=q.postData();r.fulfill({status:q.method()=='POST'?(h=='gagal'?500:201):200,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*'},contentType:'application/json',body:q.method()=='GET'?'[]':'{}'})});
+await p.goto('http://localhost:8123/?to=Budi');await p.click('#buka');await p.waitForTimeout(5000);await p.fill('#nama','Budi Santoso');if(h=='tidak')await p.locator('label:has(#hadir-tidak)').click();else await p.locator(`label:has(#jumlah-${j})`).click();if(pesan)await p.fill('#pesan',pesan);await p.click('#rsvp button');await p.waitForTimeout(1600);
+console.log(h,kirim,'|',await p.innerText(h=='gagal'?'#status':'#terima'));console.log('geser',h,await p.evaluate(()=>document.querySelector('#hadir').scrollLeft));await p.screenshot({path:`${out}/t-${h}.png`});
+if(h=='ya'){await p.click('.lagi');await p.waitForTimeout(300);console.log('lagi: formulir',await p.isVisible('#rsvp'),'nama',JSON.stringify(await p.inputValue('#nama')),'terima',await p.isVisible('#terima'))}}));await b.close()})()

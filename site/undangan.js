@@ -1,5 +1,5 @@
 {
-// Alamat API konfirmasi. Kosong = pratinjau: formulir memberi tahu bahwa data belum terkirim.
+// Alamat API konfirmasi. Selama kosong, formulir memberi tahu bahwa konfirmasi belum dibuka.
 const API = '';
 const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
 const tenang = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -307,17 +307,30 @@ const tampil = daftar => {
 const muat = async () => { if (!API) return; try { const r = await fetch(API + '/ucapan'); if (r.ok) tampil(await r.json()); } catch { /* daftar tetap kosong */ } };
 const aturJumlah = () => { $('#blok-jumlah').hidden = form.hadir.value !== 'ya'; };
 form.addEventListener('change', aturJumlah); aturJumlah();
+const terima = $('#terima'), kartu = form.parentElement;
+function ucapkan(d) {
+  const ya = d.hadir === 'ya', n = +d.jumlah;
+  terima.querySelector('img').src = ya ? 'img/mekar.webp' : 'img/kuncup.webp';
+  terima.querySelector('h2').textContent = `Terima kasih, ${d.nama}`;
+  terima.querySelector('.kabar').textContent = ya
+    ? `Konfirmasi Anda sudah kami terima. Tempat untuk ${n > 1 ? n + ' orang' : 'Anda'} akan kami siapkan. Sampai jumpa pada Rabu, 5 Mei 2027 di Villa Joglo Ageng Guci.`
+    : 'Kabar Anda sudah kami terima. Kami mengerti Anda belum bisa hadir, dan doa Anda dari jauh tetap sangat berarti bagi kami.';
+  terima.querySelector('.balasan').textContent = d.pesan ? 'Terima kasih juga atas ucapan dan doanya. Semoga kebaikan yang sama kembali kepada Anda.' : '';
+  terima.querySelector('.aksi').hidden = !ya;
+  kartu.classList.add('selesai'); terima.hidden = false;
+  terima.querySelector('h2').focus({ preventScroll: true }); kartu.scrollIntoView({ block: 'start' });
+}
+terima.querySelector('.lagi').onclick = () => { form.reset(); form.nama.value = ''; kabar.textContent = ''; aturJumlah(); terima.hidden = true; kartu.classList.remove('selesai'); $('#nama').focus({ preventScroll: true }); kartu.scrollIntoView({ block: 'start' }); };
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(form)); d.nama = d.nama.trim(); d.pesan = d.pesan.trim();
   if (!d.nama) { kabar.textContent = 'Isi nama Anda terlebih dahulu.'; $('#nama').focus(); return; }
-  if (!API) { kabar.textContent = 'Ini masih versi pratinjau, jadi konfirmasi Anda belum terkirim.'; return; }
+  if (!API) { kabar.textContent = 'Belum terkirim. Konfirmasi kehadiran belum dibuka, silakan coba lagi nanti.'; return; }
   const tbl = form.querySelector('button'); tbl.disabled = true; kabar.textContent = 'Mengirim…';
   try {
     const r = await fetch(API + '/konfirmasi', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) });
     if (!r.ok) throw r.status;
-    kabar.textContent = d.hadir === 'ya' ? `Terima kasih, ${d.nama}. Sampai jumpa di hari pernikahan.` : `Terima kasih atas kabarnya, ${d.nama}.`;
-    form.pesan.value = ''; muat();
+    ucapkan(d); muat();
   } catch (k) { kabar.textContent = k === 429 ? 'Terlalu banyak kiriman. Coba lagi beberapa menit lagi.' : 'Belum terkirim. Periksa koneksi internet, lalu tekan Kirim lagi.'; }
   tbl.disabled = false;
 });

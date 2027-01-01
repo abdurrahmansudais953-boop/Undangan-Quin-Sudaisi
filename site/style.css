@@ -62,7 +62,7 @@ a.tombol,button.tombol{display:inline-flex;align-items:center;justify-content:ce
 #suara[aria-pressed=false] .bunyi{display:none}#suara[aria-pressed=true] .diam{display:none}
 
 /* Isi */
-section{position:relative;padding:clamp(72px,11vw,130px) max(22px,6vw);overflow:hidden}
+section{position:relative;padding:clamp(72px,11vw,130px) max(22px,6vw);overflow:hidden;overflow:clip}
 .muat{max-width:1080px;margin:auto;position:relative}
 #salam{color:var(--putih);text-align:center;min-height:100svh;display:grid;align-items:center;z-index:1}
 #salam .muat{max-width:640px}
@@ -129,6 +129,17 @@ input[type=text]:focus,textarea:focus{outline:0;background-color:#f6dfd3}
 .jumlah input:checked+span{background:var(--maroon);color:var(--putih);box-shadow:none}
 .pilih input:focus-visible+span,.jumlah input:focus-visible+span{outline:3px solid var(--danau);outline-offset:3px}
 form button:disabled{opacity:.6;cursor:wait}
+#status:not(:empty){padding:14px 18px;border-radius:20px 5px;background:var(--kelopak);text-align:center}
+.selesai>form,.selesai>.judul-form,.selesai>.pengantar{display:none}
+#terima{position:relative;text-align:center}
+#terima img{height:118px;width:auto;margin:0 auto 20px;animation:mekar .9s cubic-bezier(.2,.8,.3,1) both;transform-origin:50% 100%}
+@keyframes mekar{from{transform:scale(.55);opacity:0}}
+#terima h2{max-width:none;overflow-wrap:anywhere;outline:0}
+#terima .kabar{max-width:25em;margin:0 auto}
+#terima .balasan:not(:empty){max-width:25em;margin:14px auto 0}
+#terima .aksi{justify-content:center;margin-top:28px}#terima .aksi[hidden]{display:none}
+#terima .lagi{min-height:48px;margin-top:14px;padding:8px 16px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#terima img{animation:none}}
 .doa{margin-top:26px;padding-top:34px;border-top:1.5px solid #c9a468;text-align:center}
 .doa h3{font-size:clamp(31px,8vw,42px);margin-bottom:12px}
 #status{min-height:1.6em;text-align:center}#status:empty{display:none}.jebak{position:absolute;left:-9999px}
