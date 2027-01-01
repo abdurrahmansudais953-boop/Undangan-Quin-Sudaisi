@@ -214,8 +214,20 @@ $$('[data-huruf]').forEach((el, b) => {
 });
 
 /* ---------- Musik: gamelan sederhana yang disintesis di peramban ---------- */
-let audio, keras, nada;
+// Isi berkas (misal 'musik/lagu.mp3', sudah dipotong di bagian yang diinginkan) untuk memakai rekaman; lagu diulang terus.
+// Selama kosong, atau bila berkas gagal dimuat, yang dimainkan gamelan sintesis di bawah.
+const LAGU = { berkas: '', keras: .7 };
+let audio, keras, nada, rekaman;
 function mulaiMusik() {
+  if (!LAGU.berkas) return mulaiGamelan();
+  rekaman = new Audio(); rekaman.loop = true; rekaman.volume = 0;
+  rekaman.addEventListener('error', () => { rekaman = null; mulaiGamelan(); }, { once: true });
+  rekaman.src = LAGU.berkas; rekaman.play().catch(() => { if (rekaman) $('#suara').setAttribute('aria-pressed', false); });
+  const naik = setInterval(() => { if (!rekaman || rekaman.volume >= LAGU.keras - .03) return clearInterval(naik); rekaman.volume += .03; }, 80);
+  $('#suara').hidden = false;
+}
+function bunyikan(ya) { const a = rekaman || audio; if (!a) return; if (rekaman) ya ? rekaman.play().catch(() => {}) : rekaman.pause(); else ya ? audio.resume() : audio.suspend(); }
+function mulaiGamelan() {
   try {
     audio = new (window.AudioContext || window.webkitAudioContext)(); keras = audio.createGain(); keras.gain.value = .16;
     const gema = audio.createDelay(1), balik = audio.createGain(); gema.delayTime.value = .42; balik.gain.value = .32;
@@ -236,8 +248,8 @@ function mulaiMusik() {
     $('#suara').hidden = false;
   } catch { /* tanpa Web Audio, undangan tetap berjalan */ }
 }
-$('#suara').onclick = e => { const main = audio.state === 'running'; main ? audio.suspend() : audio.resume(); e.currentTarget.setAttribute('aria-pressed', !main); };
-document.addEventListener('visibilitychange', () => { if (audio && $('#suara').getAttribute('aria-pressed') === 'true') document.hidden ? audio.suspend() : audio.resume(); });
+$('#suara').onclick = e => { const main = e.currentTarget.getAttribute('aria-pressed') === 'true'; bunyikan(!main); e.currentTarget.setAttribute('aria-pressed', !main); };
+document.addEventListener('visibilitychange', () => { if ($('#suara').getAttribute('aria-pressed') === 'true') bunyikan(!document.hidden); });
 
 /* ---------- Buka undangan ---------- */
 let kelSampul, terbuka = false;

@@ -23,6 +23,7 @@ Buka `http://localhost:8123/?to=Nama+Tamu`. Nama setelah `?to=` tampil di sampul
 
 - Nama, tanggal, tempat, dan teks: `site/index.html`
 - Tanggal di kalender dan hitung mundur: `HARI` di `site/undangan.js` (bulan dihitung dari 0, jadi Mei = 4)
+- Musik: simpan MP3 di `site/musik/`, lalu isi `LAGU.berkas` di `site/undangan.js`. Pakai lagu yang Anda punya izinnya
 - Gambar: ganti file di `raw/`, lalu jalankan `python3 tools/assets.py` (butuh Pillow)
 
 ## Mengaktifkan konfirmasi tamu
