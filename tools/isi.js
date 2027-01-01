@@ -1,5 +1,5 @@
 // potret tiap bagian isi: node tools/isi.js <keluaran>
 const {chromium}=require('playwright'),out=process.argv[2];(async()=>{const b=await chromium.launch();await Promise.all([[360,740],[1280,800]].map(async([w,h])=>{const p=await b.newPage({viewport:{width:w,height:h},reducedMotion:'reduce'});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('http://localhost:8123/');await p.click('#buka');await p.waitForTimeout(500);
 await p.evaluate(()=>document.querySelectorAll('img').forEach(i=>i.loading='eager'));await p.addStyleTag({content:'#suara{display:none!important}'});await p.waitForTimeout(900);
-for(const q of['salam','mempelai','ayat','acara','hadir','keluarga','tutup']){await p.evaluate(q=>document.getElementById(q).scrollIntoView(),q);await p.waitForTimeout(150);if(q=='salam')await p.screenshot({path:`${out}/i${w}-${q}.png`});else await p.locator('#'+q).screenshot({path:`${out}/i${w}-${q}.png`})}
+for(const q of['salam','mempelai','ayat','acara','susunan','hadir','keluarga','tutup']){await p.evaluate(q=>document.getElementById(q).scrollIntoView(),q);await p.waitForTimeout(150);if(q=='salam')await p.screenshot({path:`${out}/i${w}-${q}.png`});else await p.locator('#'+q).screenshot({path:`${out}/i${w}-${q}.png`})}
 console.log(w,await p.evaluate(()=>document.documentElement.scrollWidth))}));await b.close()})()
