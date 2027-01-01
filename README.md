@@ -1,6 +1,6 @@
 # Undangan-Quin-Sudaisi
 
-Website undangan akad nikah Sudaisi & Quin. Rabu, 5 Mei 2027, Villa Joglo Ageng Guci.
+Website undangan pernikahan Sudaisi & Quin. Rabu, 5 Mei 2027, akad 08.00 dan resepsi 11.00–14.00 WIB, Villa Joglo Ageng Guci.
 
 ## Isi folder
 

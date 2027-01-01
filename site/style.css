@@ -88,6 +88,8 @@ section{position:relative;padding:clamp(72px,11vw,130px) max(22px,6vw);overflow:
 .hari{font-size:clamp(24px,4vw,29px);line-height:1.25}
 .tempat{margin:10px 0 4px;font-size:20px}
 .catat{margin-bottom:26px}
+.waktu{display:grid;gap:22px 40px;margin:22px 0 28px}@media(min-width:480px){.waktu{grid-template-columns:auto auto;justify-content:start}}
+#acara .waktu h2{margin-bottom:6px}
 .aksi{display:flex;flex-wrap:wrap;gap:12px}
 #kalender{position:relative;max-width:440px;width:100%}
 #kalender table{width:100%;border-collapse:collapse;text-align:center;table-layout:fixed;font-variant-numeric:lining-nums}
@@ -98,7 +100,7 @@ section{position:relative;padding:clamp(72px,11vw,130px) max(22px,6vw);overflow:
 #mundur{margin-top:22px;font-size:20px;border-top:1.5px solid #9b6a2c;padding-top:16px}
 #acara .pohon{position:absolute;right:-90px;bottom:-14px;width:min(62vw,420px);opacity:.95}
 @media(max-width:859px){#acara{padding-bottom:min(62vw,430px)}}
-@media(min-width:860px){#acara .muat{grid-template-columns:1fr 1fr;align-items:start;min-height:460px}#acara .pohon{right:auto;left:-60px;bottom:-30px;width:360px;}#kalender{justify-self:end}}
+@media(min-width:860px){#acara .muat{grid-template-columns:1fr 1fr;align-items:start;min-height:620px}#acara .pohon{right:auto;left:-60px;bottom:-30px;width:320px}#kalender{justify-self:end}}
 /* Konfirmasi: kartu kertas di atas danau, dihias roncean dan bunga dari pemandangan pembuka */
 #hadir{background:#b9a892 url(img/air.webp) center top/max(100%,1000px) auto repeat-y;padding:clamp(56px,9vw,110px) 16px clamp(210px,40vw,330px)}
 #hadir .sudut{position:absolute;bottom:-4px;left:-16px;width:min(54vw,430px)}#hadir .kanan{left:auto;right:-16px;transform:scaleX(-1)}

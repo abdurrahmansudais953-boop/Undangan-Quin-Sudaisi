@@ -287,7 +287,7 @@ $('#kalender thead tr').innerHTML = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', '
   const awal = (new Date(HARI[0], HARI[1], 1).getDay() + 6) % 7, jml = new Date(HARI[0], HARI[1] + 1, 0).getDate(); let b = '';
   for (let i = 0; i < Math.ceil((awal + jml) / 7) * 7; i++) {
     const n = i - awal + 1; if (i % 7 === 0) b += '<tr>';
-    b += n < 1 || n > jml ? '<td></td>' : n === HARI[2] ? `<td class="h" aria-label="${n}, hari akad"><span>${n}</span></td>` : `<td>${n}</td>`;
+    b += n < 1 || n > jml ? '<td></td>' : n === HARI[2] ? `<td class="h" aria-label="${n}, hari pernikahan"><span>${n}</span></td>` : `<td>${n}</td>`;
     if (i % 7 === 6) b += '</tr>';
   }
   $('#kalender tbody').innerHTML = b;
@@ -295,7 +295,7 @@ $('#kalender thead tr').innerHTML = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', '
   let bln = (z.getFullYear() - a.getFullYear()) * 12 + z.getMonth() - a.getMonth(); if (z.getDate() < a.getDate()) bln--;
   const patok = new Date(a.getFullYear(), a.getMonth() + bln, a.getDate()), hr = Math.round((z - patok) / 864e5);
   const bag = [[Math.floor(bln / 12), 'tahun'], [bln % 12, 'bulan'], [hr, 'hari']].filter(x => x[0]).map(x => x.join(' ')).join(', ');
-  $('#mundur').textContent = +a === +z ? 'Hari ini, insyaallah.' : a > z ? 'Alhamdulillah, akad telah dilangsungkan.' : bag + ' lagi menuju hari akad';
+  $('#mundur').textContent = +a === +z ? 'Hari ini, insyaallah.' : a > z ? 'Alhamdulillah, pernikahan telah dilangsungkan.' : bag + ' lagi menuju hari pernikahan';
 }
 
 /* ---------- Konfirmasi dan ucapan ---------- */
@@ -316,7 +316,7 @@ form.addEventListener('submit', async e => {
   try {
     const r = await fetch(API + '/konfirmasi', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) });
     if (!r.ok) throw r.status;
-    kabar.textContent = d.hadir === 'ya' ? `Terima kasih, ${d.nama}. Sampai jumpa di hari akad.` : `Terima kasih atas kabarnya, ${d.nama}.`;
+    kabar.textContent = d.hadir === 'ya' ? `Terima kasih, ${d.nama}. Sampai jumpa di hari pernikahan.` : `Terima kasih atas kabarnya, ${d.nama}.`;
     form.pesan.value = ''; muat();
   } catch (k) { kabar.textContent = k === 429 ? 'Terlalu banyak kiriman. Coba lagi beberapa menit lagi.' : 'Belum terkirim. Periksa koneksi internet, lalu tekan Kirim lagi.'; }
   tbl.disabled = false;
