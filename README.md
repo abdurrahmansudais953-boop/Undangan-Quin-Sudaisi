@@ -7,7 +7,7 @@ Website undangan pernikahan Sudaisi & Quin. Rabu, 5 Mei 2027, akad 08.00 dan res
 | Folder | Isi |
 | --- | --- |
 | `site/` | Website (HTML, CSS, JavaScript biasa, tanpa proses build) |
-| `api/` | Penyimpanan konfirmasi tamu: Cloudflare Worker dan skema D1. Belum dipasang |
+| `api/` | Penyimpanan konfirmasi tamu: Cloudflare Worker dan skema D1. Sudah terpasang dengan nama `undangan-quin-sudaisi` |
 | `raw/` | Ilustrasi asli ukuran penuh |
 | `tools/` | Skrip pengolah gambar dan pemeriksaan tampilan |
 
@@ -26,7 +26,7 @@ Buka `http://localhost:8123/?to=Nama+Tamu`. Nama setelah `?to=` tampil di sampul
 - Musik: ganti `site/musik/lagu.mp3`. Lagu dipakai dengan izin lisan pembuatnya. Jika file tidak ada, gamelan bawaan yang berbunyi
 - Gambar: ganti file di `raw/`, lalu jalankan `python3 tools/assets.py` (butuh Pillow)
 
-## Mengaktifkan konfirmasi tamu
+## Memasang ulang konfirmasi tamu
 
 1. Buat database D1 dan jalankan `api/schema.sql`.
 2. Pasang `api/worker.js` sebagai Worker dengan binding `DB`, secret `KUNCI_REKAP`, dan variabel `ASAL` berisi alamat website.
