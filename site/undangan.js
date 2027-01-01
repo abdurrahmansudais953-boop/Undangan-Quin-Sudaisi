@@ -216,7 +216,7 @@ $$('[data-huruf]').forEach((el, b) => {
 /* ---------- Musik: gamelan sederhana yang disintesis di peramban ---------- */
 // Isi berkas (misal 'musik/lagu.mp3', sudah dipotong di bagian yang diinginkan) untuk memakai rekaman; lagu diulang terus.
 // Selama kosong, atau bila berkas gagal dimuat, yang dimainkan gamelan sintesis di bawah.
-const LAGU = { berkas: '', keras: .7 };
+const LAGU = { berkas: 'musik/lagu.mp3', keras: .7 };
 let audio, keras, nada, rekaman;
 function mulaiMusik() {
   if (!LAGU.berkas) return mulaiGamelan();
